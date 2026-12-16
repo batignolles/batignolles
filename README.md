@@ -2,4 +2,4 @@
 
 Путеводитель по судьбам русской эмиграции на кладбище Батиньоль (Париж).
 
-Сайт: https://konoplinaekaterina3-blip.github.io/batignolles/
+Сайт: https://batignolles.github.io/batignolles/
