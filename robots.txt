@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://batignolles.github.io/batignolles/sitemap.xml
