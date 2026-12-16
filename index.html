@@ -20,24 +20,24 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <style>
-.hero{background:var(--stone);color:#f1ece8;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(36px,5.4vw,60px);margin:0 0 16px;color:#fff}
-.hero .sub{font-size:20px;color:#d8cfca;margin:0 0 28px;font-style:italic;font-family:"Playfair Display",Georgia,serif}
-.hero p{max-width:34em;color:#cfc6c1}
-.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero{position:relative;min-height:min(78vh,620px);display:flex;align-items:flex-end;color:#fff;background:#1b1a18 url(img/hero.jpg) right top/auto 128% no-repeat;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b1a18 0%,#1b1a18 30%,rgba(27,26,24,.75) 50%,rgba(27,26,24,.1) 75%,rgba(27,26,24,0) 100%)}
+.hero>div{position:relative;max-width:640px}
+.hero h1{font-size:clamp(34px,5.2vw,58px);margin:0 0 14px;color:#fff}
+.hero .sub{font-size:20px;color:#e6ddd8;margin:0 0 20px;font-style:italic;font-family:"Playfair Display",Georgia,serif}
+.hero p{color:#ddd4cf}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .hero .btns a{padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;background:#b8453c;color:#fff;min-height:44px}
-.hero .btns a+a{background:transparent;border:1.5px solid #8d7f79;color:#f1ece8}
-.hero figure{margin:0;justify-self:center}
-.hero figure img{width:min(420px,100%);border-radius:4px;box-shadow:0 30px 60px -20px #000}
-.hero figcaption{font-size:13px;color:#a99f99;margin-top:10px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hero .btns a+a{background:rgba(0,0,0,.25);border:1.5px solid #cbbfba;color:#fff}
+.hero .credit{position:absolute;right:16px;bottom:10px;font-size:13px;color:#e6ddd8;margin:0;text-shadow:0 1px 3px #000}
+@media(max-width:700px){.hero{min-height:560px;background-size:cover;background-position:60% 10%}.hero::before{background:linear-gradient(0deg,rgba(18,16,15,.92) 0%,rgba(18,16,15,.55) 60%,rgba(18,16,15,.2) 100%)}}
 </style>
 <header class="hero band">
 <div><h1>Выходцы из Российской империи на кладбище Батиньоль</h1>
 <p class="sub">Путеводитель по судьбам эмиграции</p>
 <p>Дипломаты исчезнувшей империи, художники «Мира искусства», композиторы, офицеры, промышленники — рассказы о выходцах из Российской империи, нашедших последний приют на северо-западе Парижа. К каждому рассказу — схема, как найти могилу.</p>
 <div class="btns"><a href="#plan-kladbishcha">Открыть план</a><a href="#alfavit">Указатель имён</a></div></div>
-<figure><img src="img/image1.jpg" width="404" height="400" alt="Кладбище Батиньоль"><figcaption>Cimetière des Batignolles · 8 rue Saint-Just, Paris 17e</figcaption></figure>
+<p class="credit">Крест-голубец на могиле семьи Берлин</p>
 </header>
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -1113,8 +1113,13 @@ role="doc-backlink">↩︎</a></p></li>
 </aside>
 </article>
 </main>
-<style>footer{background:var(--stone);color:#cfc6c1;font-size:15px}footer div{max-width:1240px;margin:auto}footer a{color:#f0b3aa}</style>
-<footer class="band"><div><p><b style="color:#fff">Cimetière des Batignolles</b> · 8 rue Saint-Just, 75017 Paris · метро «Porte de Clichy» (линия 13) · вход свободный.</p><p>Выходцы из Российской империи на кладбище Батиньоль — путеводитель по судьбам эмиграции. Париж. <a href="#">Наверх</a></p></div></footer>
+<style>footer{background:var(--stone);color:#cfc6c1;font-size:15px}footer .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 40px}footer h4{color:#fff;font-family:Inter,sans-serif;font-size:15px;margin:0 0 8px}footer p{margin:0 0 6px}footer a{color:#f0b3aa}footer .bot{max-width:1240px;margin:28px auto 0;padding-top:16px;border-top:1px solid #3a3433;font-size:14px;color:#a99f99}</style>
+<footer class="band"><div class="in">
+<div><h4>Адрес</h4><p>Cimetière des Batignolles<br>8, rue Saint-Just, 75017 Paris</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cimeti%C3%A8re+des+Batignolles+8+rue+Saint-Just+75017+Paris">Открыть на карте</a></p><p>Телефон: 01 53 06 38 68</p></div>
+<div><h4>Часы работы</h4><p>С 6 ноября по 15 марта:<br>пн–пт 8:00–17:30, сб 8:30–17:30, вс 9:00–17:30.</p><p>Выйти нужно за 15 минут до закрытия. Летом часы другие — смотрите <a href="https://www.paris.fr/lieux/cimetiere-des-batignolles-4483">страницу кладбища на paris.fr</a>.</p></div>
+<div><h4>Как добраться</h4><p>Метро и RER: Porte de Clichy (линия 13, RER C).<br>Автобусы: 54, 74, 138A, 173, PC.</p><p><a href="https://www.ratp.fr/plans">Схемы метро и автобусов RATP</a></p></div>
+</div>
+<div class="bot">Выходцы из Российской империи на кладбище Батиньоль — путеводитель по судьбам эмиграции. Париж. <a href="#">Наверх</a></div></footer>
 <script>
 {
 const D=[{"n": 1, "name": "Андрей де Кёппен", "a": "andrei-de-keppen", "d": 2, "x": 55.41, "y": 71.34}, {"n": 2, "name": "Кирилл Пешков", "a": "kirill-peshkov", "d": 6, "x": 42.34, "y": 88.38}, {"n": 3, "name": "Сергей Рафальский", "a": "sergei-rafalskii", "d": 8, "x": 49.1, "y": 77.65}, {"n": 4, "name": "Сергей Унженин", "a": "sergei-unzhenin", "d": 10, "x": 26.31, "y": 36.87}, {"n": 5, "name": "Сергей Иванов и Тамара Френуа", "a": "sergei-ivanov", "d": 16, "x": 19.1, "y": 36.36}, {"n": 6, "name": "Паскаль Одресси", "a": "paskal-odressi", "d": 17, "x": 5.23, "y": 34.6}, {"n": 7, "name": "Георгий Бахметев", "a": "georgii-bakhmetev", "d": 24, "x": 24.32, "y": 28.79}, {"n": 8, "name": "Пётр Волконский", "a": "petr-volkonskii", "d": 24, "x": 26.67, "y": 28.79}, {"n": 9, "name": "Константин Горчаков", "a": "konstantin-gorchakov", "d": 24, "x": 29.01, "y": 28.79}, {"n": 10, "name": "Сергей Ляпунов", "a": "sergei-liapunov", "d": 24, "x": 25.5, "y": 32.07}, {"n": 11, "name": "Елена Трубецкая (Ону) и её дети", "a": "elena-trubetskaia-onu-i-ee-deti", "d": 24, "x": 27.84, "y": 32.07}, {"n": 12, "name": "Фёдор Акименко", "a": "fedor-akimenko", "d": 25, "x": 36.22, "y": 21.46}, {"n": 13, "name": "Лев Бакст", "a": "lev-bakst", "d": 25, "x": 38.38, "y": 21.46}, {"n": 14, "name": "Александр Бенуа (могила Клеман)", "a": "aleksandr-benua", "d": 25, "x": 40.54, "y": 21.46}, {"n": 15, "name": "Владимир Былинин", "a": "vladimir-bylinin", "d": 25, "x": 42.7, "y": 21.46}, {"n": 16, "name": "Дмитрий Нелидов", "a": "dmitrii-nelidov", "d": 25, "x": 44.86, "y": 21.46}, {"n": 17, "name": "Елизавета Оболенская и Владимир Трубецкой", "a": "elizaveta-obolenskaia-i-vladimir-trubetskoi", "d": 25, "x": 47.03, "y": 21.46}, {"n": 18, "name": "Михаил Савостин", "a": "mikhail-savostin", "d": 25, "x": 49.19, "y": 21.46}, {"n": 19, "name": "Фёдор Шаляпин (место первого захоронения)", "a": "fedor-shaliapin", "d": 25, "x": 51.35, "y": 21.46}, {"n": 20, "name": "Юлий Алгаров", "a": "iulii-algarov", "d": 26, "x": 59.01, "y": 65.91}, {"n": 21, "name": "Михаил де Гирс", "a": "mikhail-de-girs", "d": 30, "x": 82.16, "y": 42.05}, {"n": 22, "name": "Василий Ельяшевич", "a": "vasilii-eliashevich", "d": 30, "x": 84.5, "y": 42.05}, {"n": 23, "name": "Валериан Лобойков", "a": "valerian-loboikov", "d": 30, "x": 86.85, "y": 42.05}, {"n": 24, "name": "Павел Милюков", "a": "pavel-miliukov", "d": 30, "x": 89.19, "y": 42.05}];
