@@ -20,24 +20,26 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <style>
-.hero{position:relative;min-height:min(78vh,620px);display:flex;align-items:flex-end;color:#fff;background:#1b1a18 url(img/hero.jpg) right top/auto 128% no-repeat;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b1a18 0%,#1b1a18 30%,rgba(27,26,24,.75) 50%,rgba(27,26,24,.1) 75%,rgba(27,26,24,0) 100%)}
-.hero>div{position:relative;max-width:640px}
-.hero h1{font-size:clamp(34px,5.2vw,58px);margin:0 0 14px;color:#fff}
+.hero{background:#1b1a18;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.8vw,56px);margin:0 0 14px;color:#fff}
 .hero .sub{font-size:20px;color:#e6ddd8;margin:0 0 20px;font-style:italic;font-family:"Playfair Display",Georgia,serif}
-.hero p{color:#ddd4cf}
+.hero p{color:#ddd4cf;max-width:34em}
 .hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .hero .btns a{padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;background:#b8453c;color:#fff;min-height:44px}
-.hero .btns a+a{background:rgba(0,0,0,.25);border:1.5px solid #cbbfba;color:#fff}
-.hero .credit{position:absolute;right:16px;bottom:10px;font-size:13px;color:#e6ddd8;margin:0;text-shadow:0 1px 3px #000}
-@media(max-width:700px){.hero{min-height:560px;background-size:cover;background-position:60% 10%}.hero::before{background:linear-gradient(0deg,rgba(18,16,15,.92) 0%,rgba(18,16,15,.55) 60%,rgba(18,16,15,.2) 100%)}}
+.hero .btns a+a{background:transparent;border:1.5px solid #8d7f79;color:#fff}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.faces a{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:3px;text-decoration:none}
+.faces img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.faces a:hover img,.faces a:focus-visible img{transform:scale(1.04)}
+.faces span{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 7px;font-size:13px;line-height:1.25;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.faces span{font-size:12px;padding:14px 5px 5px}}
 </style>
 <header class="hero band">
 <div><h1>Выходцы из Российской империи на кладбище Батиньоль</h1>
 <p class="sub">Путеводитель по судьбам эмиграции</p>
 <p>Дипломаты исчезнувшей империи, художники «Мира искусства», композиторы, офицеры, промышленники — рассказы о выходцах из Российской империи, нашедших последний приют на северо-западе Парижа. К каждому рассказу — схема, как найти могилу.</p>
 <div class="btns"><a href="#plan-kladbishcha">Открыть план</a><a href="#alfavit">Указатель имён</a></div></div>
-<p class="credit">Крест-голубец на могиле семьи Берлин</p>
+<div class="faces"><a href="#lev-bakst"><img src="img/p_bakst.jpg" width="360" height="480" alt="Лев Бакст"><span>Лев Бакст</span></a><a href="#aleksandr-benua"><img src="img/p_benua.jpg" width="360" height="480" alt="Александр Бенуа"><span>Александр Бенуа</span></a><a href="#fedor-shaliapin"><img src="img/p_shaliapin.jpg" width="360" height="480" alt="Фёдор Шаляпин"><span>Фёдор Шаляпин</span></a><a href="#konstantin-gorchakov"><img src="img/p_gorchakov.jpg" width="360" height="480" alt="Константин Горчаков"><span>Константин Горчаков</span></a><a href="#sergei-liapunov"><img src="img/p_liapunov.jpg" width="360" height="480" alt="Сергей Ляпунов"><span>Сергей Ляпунов</span></a><a href="#pavel-riabushinskii"><img src="img/p_riabushinskii.jpg" width="360" height="480" alt="Павел Рябушинский"><span>Павел Рябушинский</span></a><a href="#pavel-miliukov"><img src="img/p_miliukov.jpg" width="360" height="480" alt="Павел Милюков"><span>Павел Милюков</span></a><a href="#dmitrii-nelidov"><img src="img/p_nelidov.jpg" width="360" height="480" alt="Дмитрий Нелидов"><span>Дмитрий Нелидов</span></a></div>
 </header>
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
