@@ -23,7 +23,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#161413);--ink:light-dark(#1d1a19,#ece7e2);--mute:light-dark(#625a56,#a99f99);--acc:light-dark(#7a2420,#e3897c);--stone:#211d1c;--line:light-dark(#e6e0dc,#2f2a28);--soft:light-dark(#f5f1ee,#1f1c1b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif;line-height:1.1;font-weight:600}
 a{color:var(--acc)}img{max-width:100%;height:auto;display:block}
@@ -692,6 +692,12 @@ D.forEach(d=>{const art=document.getElementById(d.a)?.closest('article');const g
  const l=document.createElement('a');l.href='#map';l.className='onmap';l.textContent='№ '+d.n+' sur le plan ↑';
  l.addEventListener('click',()=>{const h=document.querySelector('.hot[data-n="'+d.n+'"]');h?.classList.add('on');setTimeout(()=>h?.classList.remove('on'),3000)});g.appendChild(l)});
 }
+let goIv;function goTo(id){const el=document.getElementById(id);if(!el)return;clearInterval(goIv);let n=0,stop=false;const off=()=>{stop=true};
+addEventListener('wheel',off,{once:true,passive:true});addEventListener('touchstart',off,{once:true,passive:true});addEventListener('keydown',off,{once:true});
+el.scrollIntoView({behavior:'auto'});const iv=goIv=setInterval(()=>{if(stop||++n>25){clearInterval(iv);return}const t=el.getBoundingClientRect().top;if(Math.abs(t-72)>6)el.scrollIntoView({behavior:'auto'})},200)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=decodeURIComponent(a.getAttribute('href').slice(1));if(!id||!document.getElementById(id))return;e.preventDefault();history.pushState(null,'','#'+id);goTo(id)});
+if(location.hash)goTo(decodeURIComponent(location.hash.slice(1)));
+addEventListener('popstate',()=>{if(location.hash)goTo(decodeURIComponent(location.hash.slice(1)))});
 document.querySelector('a.lang')?.addEventListener('click',e=>{e.currentTarget.href=e.currentTarget.getAttribute('href').split('#')[0]+location.hash});
 </script>
 </body></html>
